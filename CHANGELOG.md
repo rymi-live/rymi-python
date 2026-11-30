@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `rymi.agents.managed_skus()` lists the managed SKUs the workspace can use.
+
 ## 1.15.0
 
 - `rymi.telephony.release_line()` releases your Rymi number and stops its rental.

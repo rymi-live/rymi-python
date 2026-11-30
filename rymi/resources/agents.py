@@ -50,6 +50,10 @@ class AgentsResource:
         """Retrieve model and voice catalog options."""
         return self.client.get("/agents/llm-options")
 
+    def managed_skus(self) -> Dict[str, Any]:
+        """List the managed SKUs this workspace can use (fixed stack and price per minute)."""
+        return self.client.get("/managed-skus")
+
     def generate(self, prompt: str, options: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Generate a structured agent draft from a plain-English brief."""
         payload: Dict[str, Any] = {"prompt": prompt}
