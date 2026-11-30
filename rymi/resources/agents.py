@@ -54,6 +54,13 @@ class AgentsResource:
         """List the managed SKUs this workspace can use (fixed stack and price per minute)."""
         return self.client.get("/managed-skus")
 
+    def apply_managed_sku(self, agent_id: str, managed_sku_id: str, language: Optional[str] = None) -> Dict[str, Any]:
+        """Move an existing agent onto a managed SKU. Keeps its prompt, persona, playbook and tools."""
+        body: Dict[str, Any] = {"managed_sku_id": managed_sku_id}
+        if language:
+            body["language"] = language
+        return self.client.post(f"/agents/{agent_id}/apply-managed-sku", json=body)
+
     def generate(self, prompt: str, options: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Generate a structured agent draft from a plain-English brief."""
         payload: Dict[str, Any] = {"prompt": prompt}
