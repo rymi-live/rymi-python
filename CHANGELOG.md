@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.16.0
+
 - `rymi.agents.managed_skus()` lists the managed SKUs the workspace can use, and `rymi.agents.apply_managed_sku(agent_id, managed_sku_id)` moves an existing agent onto one.
 
 ## 1.15.0
