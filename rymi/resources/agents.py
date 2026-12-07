@@ -57,7 +57,7 @@ class AgentsResource:
     def managed_sku_voices(self, managed_sku_id: str, language: Optional[str] = None) -> Dict[str, Any]:
         """List the voices a managed agent on this SKU can switch to, optionally for one language ("hi-IN" or "hi")."""
         params = {"language": language} if language else None
-        return self.client.get(f"/managed-skus/{managed_sku_id}/voices", params=params)
+        return self.client.get(f"/managed-skus/{quote(managed_sku_id, safe='')}/voices", params=params)
 
     def apply_managed_sku(self, agent_id: str, managed_sku_id: str, language: Optional[str] = None) -> Dict[str, Any]:
         """Move an existing agent onto a managed SKU. Keeps its prompt, persona, playbook and tools."""
