@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `telephony.request_line` takes `financial_services` (India: is the business a bank, NBFC, insurer or other financial service). A yes is refused with a 403.
+
 ## 1.17.0
 
 - `rymi.agents.managed_sku_voices(managed_sku_id, language=None)` lists the voices a managed agent on that SKU can switch to. `managed_skus()` no longer returns each SKU's models, fallbacks or default voice, and `agents.get` / `agents.list` leave a managed agent's models out.

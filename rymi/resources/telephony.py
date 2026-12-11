@@ -51,15 +51,27 @@ class TelephonyResource:
         call limits, and the release date when rental is unpaid."""
         return self.client.get("/telephony/line")
 
-    def request_line(self, country: str, handoff: Optional[str] = None) -> Dict[str, Any]:
+    def request_line(
+        self,
+        country: str,
+        handoff: Optional[str] = None,
+        financial_services: Optional[bool] = None,
+    ) -> Dict[str, Any]:
         """Start or resume a phone line from Rymi for ``"IN"`` or ``"US"``.
 
         ``handoff`` is ``"studio"`` (default), ``"whatsapp"`` or ``"both"``. Returns the
         Studio onboarding URL in ``studio_url``.
+
+        ``financial_services`` (India only) is the answer to "Is your business a bank,
+        NBFC, insurer or other financial service?". ``True`` is refused with
+        ``financial_services``: Indian rules put those businesses on 160-series numbers,
+        which Rymi doesn't offer. An India line can't activate until it is answered.
         """
         payload: Dict[str, Any] = {"country": country}
         if handoff is not None:
             payload["handoff"] = handoff
+        if financial_services is not None:
+            payload["financial_services"] = financial_services
         return self.client.post("/telephony/line/request", json=payload)
 
     def accept_line_terms(self) -> Dict[str, Any]:
