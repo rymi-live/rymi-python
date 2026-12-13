@@ -37,6 +37,7 @@ class KeysResource:
         allowed_channels: Optional[List[str]] = None,
         audience: Optional[str] = None,
         default_from_number: Optional[str] = None,
+        allowed_origins: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         """Create a publishable key scoped to an agent.
 
@@ -50,7 +51,18 @@ class KeysResource:
             payload["audience"] = audience
         if default_from_number is not None:
             payload["default_from_number"] = default_from_number
+        if allowed_origins is not None:
+            payload["allowed_origins"] = allowed_origins
         return self.client.post("/keys/publishable", json=payload)
+
+    def update_publishable(
+        self, key_id: str, allowed_origins: List[str], label: Optional[str] = None
+    ) -> Dict[str, Any]:
+        """Change the websites a publishable key works on. ``[]`` allows any website."""
+        payload: Dict[str, Any] = {"allowed_origins": allowed_origins}
+        if label is not None:
+            payload["label"] = label
+        return self.client.patch(f"/keys/publishable/{key_id}", json=payload)
 
     def revoke_publishable(self, key_id: str) -> Dict[str, Any]:
         """Revoke a publishable key by id."""

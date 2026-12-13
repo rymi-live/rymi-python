@@ -70,7 +70,7 @@ The client exposes one namespace per resource group:
 | `templates` | Prebuilt agent templates |
 | `webhooks` | Create webhooks and verify incoming signatures |
 | `dnc` | Do-not-call list management |
-| `campaigns` | Outbound/inbound calling campaigns: members, launch/pause, reports, improvement suggestions, inbound routes, and the lead-intake URL (`campaigns.intake`) |
+| `campaigns` | Outbound/inbound calling campaigns: members, launch/pause, reports, per-person results, improvement suggestions, inbound routes, and the lead-intake URL (`campaigns.intake`) |
 | `contacts` | Contacts and per-channel consent; `record_consent(phone, source=, consent_text=)` records voice consent by phone number |
 | `compliance` | Attestations, plus workspace settings: `get_settings`, `update_settings`, `preview_settings` |
 | `bug_reports` | Report a bug and follow its review status: `create`, `list`, `retrieve` |

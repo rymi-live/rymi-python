@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `keys.create_publishable` takes `allowed_origins`, and `keys.update_publishable(key_id, allowed_origins=[...])` changes the websites a publishable key works on.
+- `campaigns.results(campaign_id)` returns one row per person: contact details, latest outcome, call summary and the answers captured on the call.
 - `telephony.request_line` takes `financial_services` (India: is the business a bank, NBFC, insurer or other financial service). A yes is refused with a 403.
 
 ## 1.17.0

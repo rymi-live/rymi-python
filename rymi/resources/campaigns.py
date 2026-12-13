@@ -200,6 +200,11 @@ class CampaignsResource:
         """List a campaign's dial attempts, paginated."""
         return self.client.get(f"/campaigns/{campaign_id}/attempts", params=params or None)
 
+    def results(self, campaign_id: str, **params: Any) -> Dict[str, Any]:
+        """One row per person in the campaign: contact details, latest outcome,
+        call summary and captured answers. Accepts limit (max 200) and offset."""
+        return self.client.get(f"/campaigns/{campaign_id}/results", params=params or None)
+
     def batches(self, campaign_id: str, **params: Any) -> Dict[str, Any]:
         """List a campaign's sweep-claim batches, paginated."""
         return self.client.get(f"/campaigns/{campaign_id}/batches", params=params or None)
