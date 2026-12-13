@@ -1,6 +1,6 @@
 # rymi (Python)
 
-## Unreleased
+## 1.18.0 - 2026-12-14
 
 - `keys.create_publishable` takes `allowed_origins`, and `keys.update_publishable(key_id, allowed_origins=[...])` changes the websites a publishable key works on.
 - `campaigns.results(campaign_id)` returns one row per person: contact details, latest outcome, call summary and the answers captured on the call.
