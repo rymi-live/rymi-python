@@ -11,10 +11,12 @@ class NumbersResource:
         """Retrieve a list of all assigned phone numbers."""
         return self.client.get("/numbers", params=params or None)
 
-    def register(self, number: str, agent_id: Optional[str] = None) -> Dict[str, Any]:
+    def register(self, number: str, agent_id: Optional[str] = None, sip_trunk_id: Optional[str] = None) -> Dict[str, Any]:
         payload: Dict[str, Any] = {"number": number}
         if agent_id is not None:
             payload["agent_id"] = agent_id
+        if sip_trunk_id is not None:
+            payload["sip_trunk_id"] = sip_trunk_id
         return self.client.post("/numbers", json=payload)
 
     def attach(self, number: str, agent_id: str) -> Dict[str, Any]:

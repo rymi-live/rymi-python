@@ -1,5 +1,9 @@
 # rymi (Python)
 
+## Unreleased
+
+- `numbers.register` takes `sip_trunk_id` to add a number on your own SIP trunk.
+
 ## 1.18.0 - 2026-12-14
 
 - `keys.create_publishable` takes `allowed_origins`, and `keys.update_publishable(key_id, allowed_origins=[...])` changes the websites a publishable key works on.
