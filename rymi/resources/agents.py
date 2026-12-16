@@ -1,3 +1,4 @@
+import time
 from typing import Any, Dict, List, Optional
 from urllib.parse import quote
 from rymi.client import RymiClient
@@ -177,6 +178,41 @@ class AgentsResource:
     def undo_change(self, agent_id: str, change_id: str) -> Dict[str, Any]:
         """Undo a single recorded configuration change, reverting that field to its previous value."""
         return self.client.post(f"/agents/{agent_id}/changes/{change_id}/undo", json={})
+
+    def test(self, agent_id: str, new_tests: bool = False, timeout: float = 300) -> Dict[str, Any]:
+        """Test the saved agent: Rymi chats with it as a few callers and returns a pass/fail list.
+
+        Starts a run, waits for it (about a minute) and returns it. Costs credits: see
+        ``list_tests()["price_credits"]``. If it is still running after ``timeout`` seconds the run
+        comes back with status "running"; read it later with ``get_test_run``.
+        """
+        run_id = self.start_test(agent_id, new_tests=new_tests)["run_id"]
+        deadline = time.monotonic() + timeout
+        while True:
+            run = self.get_test_run(agent_id, run_id)
+            if run["status"] != "running" or time.monotonic() >= deadline:
+                return run
+            time.sleep(2)
+
+    def start_test(self, agent_id: str, new_tests: bool = False) -> Dict[str, Any]:
+        """Start a test run without waiting for it. ``new_tests`` rewrites Rymi's own tests first."""
+        return self.client.post(f"/agents/{agent_id}/test", json={"new_tests": True} if new_tests else {})
+
+    def get_test_run(self, agent_id: str, run_id: str) -> Dict[str, Any]:
+        """Read a test run: running, completed or failed, with the pass/fail list."""
+        return self.client.get(f"/agents/{agent_id}/test/{run_id}")
+
+    def list_tests(self, agent_id: str) -> Dict[str, Any]:
+        """The agent's tests, what a run costs, and the last run."""
+        return self.client.get(f"/agents/{agent_id}/tests")
+
+    def add_test_from_call(self, agent_id: str, call_id: str, expected: str) -> Dict[str, Any]:
+        """Turn a call into a test. ``expected`` is one line on what should have happened."""
+        return self.client.post(f"/agents/{agent_id}/tests", json={"call_id": call_id, "expected": expected})
+
+    def delete_test(self, agent_id: str, test_id: str) -> Dict[str, Any]:
+        """Remove a test."""
+        return self.client.delete(f"/agents/{agent_id}/tests/{test_id}")
 
     def run_evals(self, agent_id: str, mode: Optional[str] = None) -> Dict[str, Any]:
         """Run the evaluation suite for an agent. mode='synthetic' (default) or 'live'."""
