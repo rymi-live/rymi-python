@@ -81,9 +81,14 @@ class AgentsResource:
             params["status"] = status
         return self.client.get(f"/agents/{agent_id}/calls", params=params)
 
-    def clone(self, agent_id: str) -> Dict[str, Any]:
-        """Duplicate an existing agent. The copy gets ' (Copy)' appended to its name."""
-        return self.client.post(f"/agents/{agent_id}/clone", json={})
+    def clone(self, agent_id: str, workspace_id: Optional[str] = None) -> Dict[str, Any]:
+        """Duplicate an existing agent. The copy gets ' (Copy)' appended to its name.
+
+        Pass ``workspace_id`` to copy it into another workspace of the same account
+        (you need Admin or Editor there). ``workspace_id`` in the result is where it landed.
+        """
+        payload: Dict[str, Any] = {"workspace_id": workspace_id} if workspace_id else {}
+        return self.client.post(f"/agents/{agent_id}/clone", json=payload)
 
     def validate_publish(self, agent_id: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:
         """Check whether an agent is ready to go live without persisting changes."""
