@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.19.0 - 2026-12-20
+
 - `agents.clone(agent_id, workspace_id=...)` copies an agent into another workspace of the same account. The result carries `workspace_id`, where the copy landed.
 - `numbers.register` takes `sip_trunk_id` to add a number on your own SIP trunk.
 - `agents.test(agent_id)` tests the saved agent in text and returns a pass/fail list. Also `start_test`, `get_test_run`, `list_tests`, `add_test_from_call` and `delete_test`.
