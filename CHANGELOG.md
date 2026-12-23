@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.20.0 - 2026-12-24
+
 - Knowledge sources can be shared by agents of a workspace: `agents.list_workspace_knowledge_sources`, `link_knowledge_source`, `unlink_knowledge_source`, `replace_knowledge_source` and `delete_workspace_knowledge_source`. `delete_knowledge_source` now keeps a source other agents use.
 - `agents.create` with a `system_prompt` and no `advanced["prompt_mode"]` makes a `raw` agent that follows the text word for word. `persona` and `playbook` fields alone are written out as one `raw` prompt, which field updates rewrite until someone edits it. Send `"builder"` for the old behaviour.
 
