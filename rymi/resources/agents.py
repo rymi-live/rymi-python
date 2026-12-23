@@ -102,8 +102,10 @@ class AgentsResource:
     ) -> Dict[str, Any]:
         """Call one number through an agent with ``features.task_calls_enabled``. Places a real, billable call.
 
-        Optional: ``opening_line``, ``from_number`` and ``require_notices`` (refuse the call unless its
-        greeting says an AI is calling and for whom, and a recorded call plays the recording notice).
+        Optional: ``opening_line``, ``from_number``, ``require_notices`` (refuse the call unless its
+        greeting says an AI is calling and for whom, and a recorded call plays the recording notice)
+        and ``test`` (with no ``from_number``, dial from a shared Rymi test number to a phone this
+        account has confirmed).
         """
         payload = {"to": to, "on_behalf_of": on_behalf_of, "instructions": instructions, "return_fields": return_fields, **kwargs}
         return self.client.post(f"/agents/{agent_id}/task-calls", json=payload)
