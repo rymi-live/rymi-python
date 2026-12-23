@@ -18,7 +18,7 @@ class AgentsResource:
         return self.client.get(f"/agents/{agent_id}")
         
     def create(self, name: str, system_prompt: Optional[str] = None, voice: Optional[str] = None, language: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:
-        """Create a new AI Agent."""
+        """Create a new AI Agent. It follows ``system_prompt`` word for word."""
         prompt = kwargs.pop("prompt", None)
         payload = {"name": name}
         if system_prompt or prompt:
@@ -171,8 +171,42 @@ class AgentsResource:
             payload["url"] = url
         return self.client.post(f"/agents/{agent_id}/knowledge-sources", json=payload)
 
+    def list_workspace_knowledge_sources(self) -> Dict[str, Any]:
+        """Every knowledge source in the workspace, with the agents using each one."""
+        return self.client.get("/knowledge-sources")
+
+    def link_knowledge_source(self, agent_id: str, source_id: str) -> Dict[str, Any]:
+        """Use a source the workspace already has in this agent too."""
+        return self.client.post(f"/agents/{agent_id}/knowledge-sources/{source_id}/link", json={})
+
+    def unlink_knowledge_source(self, agent_id: str, source_id: str) -> Dict[str, Any]:
+        """Stop using a source in this agent. The source stays in the workspace."""
+        return self.client.delete(f"/agents/{agent_id}/knowledge-sources/{source_id}/link")
+
+    def replace_knowledge_source(
+        self,
+        source_id: str,
+        kind: str,
+        title: Optional[str] = None,
+        text: Optional[str] = None,
+        url: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Replace a source's text or link, for every agent using it, live calls included."""
+        payload: Dict[str, Any] = {"kind": kind}
+        if title is not None:
+            payload["title"] = title
+        if text is not None:
+            payload["text"] = text
+        if url is not None:
+            payload["url"] = url
+        return self.client.put(f"/knowledge-sources/{source_id}", json=payload)
+
+    def delete_workspace_knowledge_source(self, source_id: str) -> Dict[str, Any]:
+        """Delete a source for every agent in the workspace."""
+        return self.client.delete(f"/knowledge-sources/{source_id}")
+
     def delete_knowledge_source(self, agent_id: str, source_id: str) -> Dict[str, Any]:
-        """Delete a knowledge source from an agent."""
+        """Remove a source from an agent. It is deleted when no other agent uses it."""
         return self.client.delete(f"/agents/{agent_id}/knowledge-sources/{source_id}")
 
     def list_changes(self, agent_id: str, since: Optional[str] = None) -> Dict[str, Any]:
