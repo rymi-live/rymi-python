@@ -90,6 +90,24 @@ class AgentsResource:
         payload: Dict[str, Any] = {"workspace_id": workspace_id} if workspace_id else {}
         return self.client.post(f"/agents/{agent_id}/clone", json=payload)
 
+    def place_task_call(
+        self,
+        agent_id: str,
+        *,
+        to: str,
+        on_behalf_of: str,
+        instructions: str,
+        return_fields: List[Dict[str, Any]],
+        **kwargs: Any,
+    ) -> Dict[str, Any]:
+        """Call one number through an agent with ``features.task_calls_enabled``. Places a real, billable call.
+
+        Optional: ``opening_line``, ``from_number`` and ``require_notices`` (refuse the call unless its
+        greeting says an AI is calling and for whom, and a recorded call plays the recording notice).
+        """
+        payload = {"to": to, "on_behalf_of": on_behalf_of, "instructions": instructions, "return_fields": return_fields, **kwargs}
+        return self.client.post(f"/agents/{agent_id}/task-calls", json=payload)
+
     def validate_publish(self, agent_id: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:
         """Check whether an agent is ready to go live without persisting changes."""
         payload: Dict[str, Any] = {}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `agents.place_task_call(agent_id, to=..., on_behalf_of=..., instructions=..., return_fields=[...])` places one call through an agent with task calls enabled. `require_notices=True` refuses it unless the greeting says an AI is calling and for whom, and a recorded call plays the recording notice.
+
 ## 1.20.0 - 2026-12-24
 
 - Knowledge sources can be shared by agents of a workspace: `agents.list_workspace_knowledge_sources`, `link_knowledge_source`, `unlink_knowledge_source`, `replace_knowledge_source` and `delete_workspace_knowledge_source`. `delete_knowledge_source` now keeps a source other agents use.
