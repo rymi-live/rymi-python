@@ -90,7 +90,7 @@ class CallsResource:
         return self.client.post(f"/calls/{call_id}/reprocess")
 
     def end(self, call_id: str) -> Dict[str, Any]:
-        """End an in-progress call."""
+        """End an active call. It turns ``completed``, with its duration and cost, a few seconds later."""
         return self.client.post(f"/calls/{call_id}/end")
 
     def add_participants(self, call_id: str, participants: List[Dict[str, Any]]) -> Dict[str, Any]:
