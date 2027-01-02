@@ -81,6 +81,14 @@ class AgentsResource:
             params["status"] = status
         return self.client.get(f"/agents/{agent_id}/calls", params=params)
 
+    def flow_numbers(self, agent_id: str, from_date: Optional[str] = None, to_date: Optional[str] = None) -> Dict[str, Any]:
+        """Exact counts of what this agent's flows did on its calls, and where calls were passed.
+
+        ``from_date`` and ``to_date`` are ISO 8601. The last 30 days if left out, at most 90.
+        """
+        params = {k: v for k, v in (("from", from_date), ("to", to_date)) if v}
+        return self.client.get(f"/agents/{agent_id}/flow-numbers", params=params)
+
     def clone(self, agent_id: str, workspace_id: Optional[str] = None) -> Dict[str, Any]:
         """Duplicate an existing agent. The copy gets ' (Copy)' appended to its name.
 

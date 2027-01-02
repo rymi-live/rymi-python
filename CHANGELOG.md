@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `agents.flow_numbers(agent_id, from_date=..., to_date=...)` returns exact counts of what an agent's flows did on its calls.
+
 ## 1.21.0 - 2026-12-29
 
 - `calls.end(call_id)` now disconnects everyone on the call and hangs up the phone.
